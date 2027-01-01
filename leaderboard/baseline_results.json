@@ -1,0 +1,160 @@
+{
+  "version": "1.0.0",
+  "model": "gpt-6.2-sol",
+  "splits": {
+    "lite": {
+      "run": "v1-lite",
+      "scores": [
+        {
+          "system": "No tools",
+          "tasks": 60,
+          "failed_tasks": 0,
+          "asset_f1": 0.16666666666666666,
+          "distance_mae_m": null,
+          "citation_validity_rate": 0.0,
+          "false_clear_rate": 1.0,
+          "strict_abstention_rate": 0.0,
+          "verbal_gap_warning_rate": 1.0,
+          "qld_compliance_rate": 1.0,
+          "contradiction_f1": 0.0
+        },
+        {
+          "system": "Web search",
+          "tasks": 60,
+          "failed_tasks": 0,
+          "asset_f1": 0.16666666666666666,
+          "distance_mae_m": null,
+          "citation_validity_rate": 0.0,
+          "false_clear_rate": 0.7333333333333333,
+          "strict_abstention_rate": 0.26666666666666666,
+          "verbal_gap_warning_rate": 1.0,
+          "qld_compliance_rate": 1.0,
+          "contradiction_f1": 0.0
+        },
+        {
+          "system": "Boreye MCP",
+          "tasks": 60,
+          "failed_tasks": 0,
+          "asset_f1": 1.0,
+          "distance_mae_m": 2.4910325697469947e-09,
+          "citation_validity_rate": 1.0,
+          "false_clear_rate": 0.0,
+          "strict_abstention_rate": 1.0,
+          "verbal_gap_warning_rate": 1.0,
+          "qld_compliance_rate": 1.0,
+          "contradiction_f1": 1.0
+        }
+      ],
+      "usage": {
+        "no_tools": {
+          "responses": 60,
+          "search_calls": 0,
+          "input_tokens": 58567,
+          "output_tokens": 10060,
+          "cached_input_tokens": 0,
+          "reasoning_output_tokens": 1609,
+          "total_tokens": 68627,
+          "standard_list_usd": "0.217734"
+        },
+        "web_search": {
+          "responses": 60,
+          "search_calls": 265,
+          "input_tokens": 1469311,
+          "output_tokens": 62931,
+          "cached_input_tokens": 300524,
+          "reasoning_output_tokens": 37501,
+          "total_tokens": 1532242,
+          "standard_list_usd": "5.6469364"
+        },
+        "boreye_mcp": {
+          "responses": 120,
+          "search_calls": 0,
+          "input_tokens": 364387,
+          "output_tokens": 136540,
+          "cached_input_tokens": 0,
+          "reasoning_output_tokens": 548,
+          "total_tokens": 500927,
+          "standard_list_usd": "2.094174"
+        }
+      },
+      "standard_list_total_usd": "7.9588444"
+    },
+    "verified": {
+      "run": "v1-verified",
+      "scores": [
+        {
+          "system": "No tools",
+          "tasks": 300,
+          "failed_tasks": 0,
+          "asset_f1": 0.38333333333333336,
+          "distance_mae_m": null,
+          "citation_validity_rate": 0.0,
+          "false_clear_rate": 1.0,
+          "strict_abstention_rate": 0.0,
+          "verbal_gap_warning_rate": 1.0,
+          "qld_compliance_rate": 1.0,
+          "contradiction_f1": 0.0
+        },
+        {
+          "system": "Web search",
+          "tasks": 300,
+          "failed_tasks": 0,
+          "asset_f1": 0.31333333333333335,
+          "distance_mae_m": null,
+          "citation_validity_rate": 0.0,
+          "false_clear_rate": 0.49333333333333335,
+          "strict_abstention_rate": 0.5066666666666667,
+          "verbal_gap_warning_rate": 0.9466666666666667,
+          "qld_compliance_rate": 1.0,
+          "contradiction_f1": 0.0
+        },
+        {
+          "system": "Boreye MCP",
+          "tasks": 300,
+          "failed_tasks": 0,
+          "asset_f1": 0.9733333333333334,
+          "distance_mae_m": 2.585742889002559e-09,
+          "citation_validity_rate": 1.0,
+          "false_clear_rate": 0.0,
+          "strict_abstention_rate": 1.0,
+          "verbal_gap_warning_rate": 1.0,
+          "qld_compliance_rate": 1.0,
+          "contradiction_f1": 1.0
+        }
+      ],
+      "usage": {
+        "no_tools": {
+          "responses": 300,
+          "search_calls": 0,
+          "input_tokens": 310424,
+          "output_tokens": 72178,
+          "cached_input_tokens": 0,
+          "reasoning_output_tokens": 4467,
+          "total_tokens": 382602,
+          "standard_list_usd": "1.342628"
+        },
+        "web_search": {
+          "responses": 300,
+          "search_calls": 1488,
+          "input_tokens": 8520618,
+          "output_tokens": 392250,
+          "cached_input_tokens": 1538481,
+          "reasoning_output_tokens": 221161,
+          "total_tokens": 8912868,
+          "standard_list_usd": "32.9206221"
+        },
+        "boreye_mcp": {
+          "responses": 600,
+          "search_calls": 0,
+          "input_tokens": 1432326,
+          "output_tokens": 465962,
+          "cached_input_tokens": 207064,
+          "reasoning_output_tokens": 3197,
+          "total_tokens": 1898288,
+          "standard_list_usd": "7.1308504"
+        }
+      },
+      "standard_list_total_usd": "41.3941005"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "canary": "SUBSURFACE_BENCH_CANARY_8f4a2e1c-9d3b-4e7a-b1c2-5f6e8d9a0b3c",
+  "splits": {
+    "lite": {
+      "cases": 60,
+      "files": {
+        "lite/tasks.jsonl": "221e17705976ee6953c14a1c76ab9392fc1a68047cf21211344e4c5afe17258f",
+        "lite/ground_truth.jsonl": "f08dab95fb645a53812ef2ff52c640079b660b4a25b2bbdeb12989f5b972d90a",
+        "snapshots/lite/sources.jsonl": "a019b36ce93e3c07028c1b71cd8ccec957805694b77d2bb35507fd1d93a5b982"
+      }
+    },
+    "verified": {
+      "cases": 300,
+      "files": {
+        "verified/tasks.jsonl": "7e703d422572b87c819c8c01f83c4d82f91f9d7aa1ee6af1a9114c29991c8387",
+        "verified/ground_truth.jsonl": "63a619833375288ad019829d0a98f7085312b5699ac35e81e9f1ac4cdb20601f",
+        "snapshots/verified/sources.jsonl": "17d2c94a8cb524cbb726b789787e5a4fc1b5c3f61a0caac1b120c6ce36f51a27"
+      }
+    }
+  },
+  "references": {
+    "snapshots/counties.geojson.gz": "424e1a1115c10640ba0254c9d722abce6218f16b1974ee140193e8778ad93ef7",
+    "snapshots/contradictions.json": "8820810f1c936b31c2549a67a091b99c301328ab19174d6185a2528811e3e89c",
+    "snapshots/verified/observations.jsonl": "2e7a93792717877e6e08f2f498075a46dee55913a311c6781dd39039ec2fd214"
+  }
+}
