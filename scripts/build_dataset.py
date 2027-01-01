@@ -358,9 +358,16 @@ def export_hf(data: Path, destination: Path) -> None:
         ("public", "tasks", Task, "public-tasks.md"),
         ("eval", "ground_truth", GroundTruth, "reference-answers.md"),
     )
+    templates = DATA.parent / "docs" / "dataset-cards"
+    combined = ["---", "language:", "- en", "configs:"]
     for folder, name, model, card_name in bundles:
         directory = destination / folder
         lines = []
+        if folder == "public":
+            combined.extend(("- config_name: tasks", "  default: true"))
+        else:
+            combined.append("- config_name: evaluation")
+        combined.append("  data_files:")
         rows_by_split = {split: [row.model_dump(mode="json") for row in
                                  read_jsonl(data / split / f"{name}.jsonl", model)] for split in SPLITS}
         # Infer types from both splits to retain nested arrays where a split has no values.
@@ -373,12 +380,15 @@ def export_hf(data: Path, destination: Path) -> None:
             dataset = Dataset.from_list(rows_by_split[split], features=features)
             dataset.to_parquet(target / f"{name}.parquet")
             lines.extend((f"  - split: {split}", f"    path: {split}/{name}.parquet"))
-        template = DATA.parent / "docs" / "dataset-cards" / card_name
-        body = template.read_text(encoding="utf-8").rstrip()
+            combined.extend((f"  - split: {split}", f"    path: {folder}/{split}/{name}.parquet"))
+        body = (templates / card_name).read_text(encoding="utf-8").rstrip()
         card = "\n".join(["---", "language:", "- en", "configs:", "- config_name: default",
                           "  data_files:", *lines, "---", "", body, "", f"Dataset canary `{CANARY}`.", ""])
         (directory / "README.md").write_text(card, encoding="utf-8", newline="\n")
     copytree(data / "snapshots", destination / "eval" / "snapshots", dirs_exist_ok=True)
+    body = (templates / "full-release.md").read_text(encoding="utf-8").rstrip()
+    combined.extend(("---", "", body, "", f"Dataset canary `{CANARY}`.", ""))
+    (destination / "README.md").write_text("\n".join(combined), encoding="utf-8", newline="\n")
 
 
 def build_dataset(url: str, data: Path) -> None:
