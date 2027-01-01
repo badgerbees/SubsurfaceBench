@@ -54,35 +54,44 @@ Reports include per-task and category details and macro-averages over applicable
 
 ## Baseline setup
 
-All three setups use `gpt-6.2-sol`, the same tasks and instructions, and the same output schema. The web arm can use OpenAI's built-in web search and is instructed to use primary sources. The Boreye arm can call the local read-only `screen_subsurface` tool. [OpenAI web search](https://developers.openai.com/api/docs/guides/tools-web-search).
+All three setups use `gpt-6.2-sol`, the same tasks and instructions, and the same output schema. The web arm can use OpenAI's built-in web search and is instructed to use primary sources. The published Boreye scores came from an access-restricted integration with the read-only `screen_subsurface` tool. The public tasks and scorer work with predictions from any assistant. [OpenAI web search](https://developers.openai.com/api/docs/guides/tools-web-search).
 
 ## Run or resume
 
-Set `OPENAI_API_KEY` in a Git-ignored `.env` (see `.env.example`). Set `BOREYE_DIR` to the checkout containing `boreye.mcp_server` and start PostGIS on port 55432 for the MCP arm.
+Set `OPENAI_API_KEY` in a Git-ignored `.env` (see `.env.example`). Start with the no-tools baseline.
 
 ```sh
-uv run --locked --env-file .env --extra openai --extra mcp python -m harness.run_predictions --mode all --split lite --model gpt-6.2-sol --concurrency 8 --out runs/lite
-uv run --locked --env-file .env --extra openai --extra mcp python -m harness.run_predictions --mode all --split lite --model gpt-6.2-sol --concurrency 4 --out runs/lite --resume
+uv run --locked --env-file .env --extra openai python -m harness.run_predictions --mode no_tools --split lite --model gpt-6.2-sol --concurrency 8 --out runs/lite-no-tools
+uv run --locked --env-file .env --extra openai python -m harness.run_predictions --mode no_tools --split lite --model gpt-6.2-sol --concurrency 4 --out runs/lite-no-tools --resume
 ```
 
 Use `--split verified` for all 300 cases. `--concurrency` caps work per arm. The runner backs off on web-search rate limits, saves completed predictions, and resumes missing or failed cases. `--spend-ceiling-usd` pauses new requests based on Standard list spend in a single run, including saved receipts from earlier attempts. Leave room for in-flight calls and any spend outside the run. `usage.jsonl` records API-reported tokens per response. `usage_summary.json` adds the calculated list cost, including search calls. Use the OpenAI dashboard for account-specific charges. [API pricing](https://developers.openai.com/api/docs/pricing).
 
-For one arm, use `--mode no_tools`, `--mode web_search`, or `--mode openai_mcp`. The local `boreye_rest` and `boreye_mcp` modes export tool-only predictions, and `raw_json` validates third-party predictions.
+Use `--mode web_search` and a fresh output directory for the web-search baseline. Use `raw_json` to validate third-party predictions.
+
+### Boreye-specific runs
+
+With authorized access to Boreye, set `BOREYE_DIR` to the checkout containing `boreye.mcp_server`, start PostGIS on port 55432, and add `--extra mcp` to the `uv run` command. Use `--mode openai_mcp` for the Boreye baseline or `--mode all` for all three baselines. The `boreye_rest` and `boreye_mcp` modes produce tool-only predictions.
 
 ## Rebuild and export
 
-Apply Boreye's schema and import municipal GIS for Austin, Dallas and Loudoun plus EPA UST for `dfw` and `nova`. From the Boreye checkout, run `uv run python -m boreye.ingest.texas_lpst --scope texas` to populate the public observation index. In SubsurfaceBench, set `BOREYE_DATABASE_URL` to the local PostgreSQL URI. The builder reads a repeatable, read-only PostGIS snapshot and writes verified files only. Use the shipped release snapshots to reproduce historical scores.
+Regenerating Verified from the screening database requires an authorized Boreye checkout and its PostGIS database. Apply Boreye's schema and import municipal GIS for Austin, Dallas and Loudoun plus EPA UST for `dfw` and `nova`. From the Boreye checkout, run `uv run python -m boreye.ingest.texas_lpst --scope texas` to populate the public observation index. In SubsurfaceBench, set `BOREYE_DATABASE_URL` to the local PostgreSQL URI. The builder reads a repeatable, read-only PostGIS snapshot and writes verified files only.
 
 ```sh
 uv run --locked --extra build-data python -m scripts.build_dataset
-uv run --locked python -m scripts.build_dataset --export-hf
 ```
 
 ## Hugging Face export and upload
 
+Export the shipped splits and snapshots for Hugging Face with this command.
+
+```sh
+uv run --locked python -m scripts.build_dataset --export-hf
+```
+
 The exporter validates the manifest and writes both `lite` and `verified` as Parquet and JSONL in `dist/hf/public` and `dist/hf/eval`. The eval directory contains the frozen source snapshots and manifest. For offline scoring, merge the split directories and `snapshots` from both bundles into one folder and pass it to `harness.score --data-dir`. [Hugging Face dataset upload guide](https://huggingface.co/docs/hub/en/datasets-adding).
 
-The exporter uses a separate card for each bundle. [Public tasks card](dataset-cards/public-tasks.md), [Reference answers card](dataset-cards/reference-answers.md).
+The exporter writes a separate card for each bundle and a root card for a combined repository. The combined card defaults to `tasks` and lists `evaluation` as a second configuration. Uploading `dist/hf` makes the reference answers accessible to anyone with access to that repository. For a public tasks-only release, upload `dist/hf/public`. [Public tasks card](dataset-cards/public-tasks.md), [Reference answers card](dataset-cards/reference-answers.md), [Combined card](dataset-cards/full-release.md).
 
 ```sh
 uv run --locked hf auth login

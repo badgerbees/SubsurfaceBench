@@ -35,7 +35,7 @@ The mapped-record score gives credit for returning an empty list when the refere
 
 All three setups warned in plain language about every coverage gap on Lite. Web search explicitly flagged all required missing layers in 4 of the 15 cases, while the no-tools setup did so in zero and Boreye did so in all 15. The benchmark scores a warning separately from the structured flag that another tool could act on.
 
-Boreye gives the model direct access to public records like those used to build the reference answers. These results show how each setup performed on these screening tasks.
+The Boreye baseline used an access-restricted integration with structured public records. The benchmark tasks, reference answers, and scorer are available for anyone to use. These results show how each setup performed on these screening tasks.
 
 <details>
 <summary>Full scores and run costs</summary>
@@ -85,4 +85,4 @@ See the evaluation guide for setup, the answer format, detailed scoring, and how
 
 Local evaluation outputs go in `runs/`. Hugging Face exports go in `dist/hf/`.
 
-The code is MIT licensed. Record and geometry data retain their source provenance. [License](LICENSE).
+SubsurfaceBench's code is MIT licensed. Record and geometry data retain their source provenance. [License](LICENSE).
